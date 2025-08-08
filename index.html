@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CodeStart</title>
+    <link rel="shortcut icon" href="faviocn.png" type="image/x-icon">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f0f0;
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background: #0077cc;
+            color: white;
+            padding: 1rem;
+            text-align: start;
+        }
+
+        nav {
+            background: #eee;
+            padding: 1rem;
+            display: flex;
+            justify-content: space-around;
+        }
+
+        nav button {
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+            background: #0077cc;
+            color: white;
+            border: none;
+            border-radius: 5px;
+        }
+
+        .container {
+            padding: 1rem;
+        }
+
+        .lesson {
+            display: none;
+        }
+
+        .visible {
+            display: block;
+        }
+
+        .quiz {
+            margin-top: 1rem;
+        }
+
+        .chatbot {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .chatbot {
+            margin-top: 2rem;
+            border-top: 1px solid #ccc;
+            padding-top: 1rem;
+        }
+
+        #btn {
+            border: 2px solid none;
+            border-radius: 10px;
+            border: none;
+            background: white;
+
+        }
+
+
+
+        @media (max-width: 600px) {
+            nav {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            nav button {
+                width: 100%;
+                max-width: none;
+                display: flex;
+                justify-content: space-between;
+            }
+        }
+
+        .cons {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+
+        }
+
+        .chat-container {
+
+            background: rgba(255, 255, 255, 0);
+            border-radius: 16px;
+            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+            backdrop-filter: blur(0px);
+            -webkit-backdrop-filter: blur(0px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            height: auto;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>CodeStart</h1>
+    </header>
+    <nav>
+        <button onclick="showLesson('lesson1')">Lesson 1</button>
+        <button onclick="showLesson('lesson2')">Lesson 2</button>
+        <button onclick="showLesson('lesson3')">Lesson 3</button>
+        <button onclick="showLesson('lesson4')">Lesson 4</button>
+        <button onclick="showLesson('lesson5')">Lesson 5</button>
+        <button onclick="showLesson('lesson6')">Lesson 6</button>
+        <button onclick="showLesson('lesson7.1')">Lesson 7</button>
+
+    </nav>
+
+    <div class="container">
+        <div id="lesson1" class="lesson visible">
+            <h2>Lesson 1: Introduction to CSS</h2>
+            <p>CSS stands for computer system service. It includes technologies like computers, the
+                internet, and communication devices.</p>
+            <div class="quiz">
+                <p><strong>Quiz:</strong> What does CSS stand for?</p>
+                <button id="btn" onclick="checkAnswer(this, 'correct')">Computer System Service</button>
+                <button id="btn" onclick="checkAnswer(this, 'wrong')">Computer Super Service</button>
+            </div>
+        </div>
+
+        <div id="lesson2" class="lesson">
+            <h2>Lesson 2: Hardware</h2>
+            <p>Hardware refers to the physical parts of a computer like CPU, monitor, keyboard, and mouse.</p>
+            <div class="quiz">
+                <p><strong>Quiz:</strong> Which of the following is hardware?</p>
+                <button id="btn" onclick="checkAnswer(this, 'correct')">Keyboard</button>
+                <button id="btn" onclick="checkAnswer(this, 'wrong')">MS Word</button>
+            </div>
+        </div>
+
+        <div id="lesson3" class="lesson">
+            <h2>Lesson 3: Parts of system unit</h2>
+            <p>System unit has many parts, there are many parts like hard disck drive and many more.
+            </p>
+            <div class="quiz">
+                <p><strong>Quiz:</strong> This is the device that supplies power to your personal computer.
+                </p>
+                <button id="btn" onclick="checkAnswer(this, 'wrong')">Random acces memory</button>
+                <button id="btn" onclick="checkAnswer(this, 'correct')">Power supply unit</button>
+            </div>
+        </div>
+
+        <div id="lesson4" class="lesson">
+            <h2>Lesson 4: Parts of motherboard.</h2>
+            <p>Motherboard is one of the main parts of the system unit.
+            </p>
+            <div class="quiz">
+                <p><strong>Quiz:</strong> This chipset handles the data-transfer of memory, CPU, and Video Card thus
+                    responsible for tasks that require the highest performance.?</p>
+                <button id="btn" onclick="checkAnswer(this, 'correct')">Northbrige chipset</button>
+                <button id="btn" onclick="checkAnswer(this, 'wrong')">Southbrigde chipset</button>
+            </div>
+        </div>
+        <div id="lesson5" class="lesson">
+            <h2>Lesson 5: Multimedia storage</h2>
+            <p>The storage devices are one of the most important components of the computer system.
+            </p>
+            <div class="quiz">
+                <p><strong>Quiz:</strong> It is a flat, round storage device that can be read by a laser in an Optical
+                    Disc Drive and capable of storing data up to 700 MB</p>
+                <button id="btn" onclick="checkAnswer(this, 'correct')">Compact disk</button>
+                <button id="btn" onclick="checkAnswer(this, 'wrong')">Blue ray disk</button>
+            </div>
+        </div>
+        <div id="lesson6" class="lesson">
+            <h2>Lesson 6: Computer peripherals</h2>
+            <p>Computer peripherals is the secondary devices in computer.
+            </p>
+            <div class="quiz">
+                <p><strong>Quiz:</strong> It is generally defined as any auxiliary device such as a computer mouse or
+                    keyboard, that connects to and works with the computer.</p>
+                <button id="btn" onclick="checkAnswer(this, 'wrong')">Click unknown links</button>
+                <button id="btn" onclick="checkAnswer(this, 'correct')">Computer peripherals</button>
+            </div>
+        </div>
+        <div id="lesson7.1" class="lesson">
+            <h2>Lesson 7: Personal protective equipment and tools</h2>
+            <p>Digital safety means protecting yourself online by using strong passwords and avoiding scams or phishing.
+            </p>
+            <div class="quiz">
+                <p><strong>Quiz:</strong> What does ppe stands for</p>
+                <button id="btn" onclick="checkAnswer(this, 'wrong')">Personal Prototype enject</button>
+                <button id="btn" onclick="checkAnswer(this, 'correct')">Personal protective equipment</button>
+            </div>
+            <div class="buton">
+                <button id="btns" onclick="showLesson('lesson7.2')">Next</button>
+            </div>
+        </div>
+
+        <div id="lesson7.2" class="lesson">
+            <h2>Lesson 7: Personal protective equipment and tools</h2>
+            <p>Digital safety means protecting yourself online by using strong passwords and avoiding scams or phishing.
+            </p>
+            <div class="quiz">
+                <p><strong>Quiz:</strong> What type of screw is in the picture?</p>
+                <img src="klein-tools-slotted-screwdrivers-600-12-64_600.png" alt="Flat screws" style="width: 100px;">
+                <button id="btn" onclick="checkAnswer(this, 'correct')">Flat screws</button>
+                <button id="btn" onclick="checkAnswer(this, 'wrong')">phillips screw</button>
+            </div>
+
+        </div>
+        <!-- icon -->
+
+
+        <!-- chat container -->
+        <div class="cons">
+            <div class="chat-container">
+                <div class="chat-header">
+                    <h3>AI Assistant</h3>
+
+                </div>
+                <div class="chat-body" id="chat-body">
+                    <div class="message bot-message">Hello! I'm your AI assistant powered by DeepSeek. How can I help
+                        you
+                        today?</div>
+                        <hr>
+                </div>
+                <div class="input-container">
+                    <input type="text" id="user-input" placeholder="Type your message..." autocomplete="off">
+                    <button id="send-btn">Send</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+
+    <script>
+        function showLesson(id) {
+            const lessons = document.querySelectorAll('.lesson');
+            lessons.forEach(lesson => lesson.classList.remove('visible'));
+            document.getElementById(id).classList.add('visible');
+        }
+
+        function checkAnswer(btn, result) {
+            if (result === 'correct') {
+                btn.style.background = 'green';
+                alert('Correct!');
+            } else {
+                btn.style.background = 'red';
+                alert('Try again!');
+            }
+        }
+
+
+
+
+        const chatBody = document.getElementById('chat-body');
+        const userInput = document.getElementById('user-input');
+        const sendBtn = document.getElementById('send-btn');
+        const minimizeBtn = document.getElementById('minimize-btn');
+        const closeBtn = document.getElementById('close-btn');
+        let isMinimized = false;
+
+        // API Configuration
+        const API_KEY = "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";
+        const API_URL = "https://openrouter.ai/api/v1/chat/completions";
+        const MODEL = "deepseek/deepseek-r1-0528:free";
+
+        // Conversation history
+        let conversationHistory = [
+            {
+                role: "system",
+                content: "You are a helpful AI assistant. Be friendly, concise, and helpful."
+            }
+        ];
+
+        function addMessage(text, isUser = false) {
+            const messageDiv = document.createElement('div');
+            messageDiv.classList.add('message', isUser ? 'user-message' : 'bot-message');
+            messageDiv.textContent = text;
+            chatBody.appendChild(messageDiv);
+            chatBody.scrollTop = chatBody.scrollHeight;
+        }
+
+        function showTypingIndicator() {
+            const typingDiv = document.createElement('div');
+            typingDiv.classList.add('message', 'bot-message', 'typing-indicator');
+            typingDiv.id = 'typing-indicator';
+            typingDiv.innerHTML = `
+                <span class="typing-dot"></span>
+                <span class="typing-dot"></span>
+                <span class="typing-dot"></span>
+            `;
+            chatBody.appendChild(typingDiv);
+            chatBody.scrollTop = chatBody.scrollHeight;
+        }
+
+        function hideTypingIndicator() {
+            const typingIndicator = document.getElementById('typing-indicator');
+            if (typingIndicator) {
+                typingIndicator.remove();
+            }
+        }
+
+        async function getAIResponse(userMessage) {
+            // Add user message to history
+            conversationHistory.push({
+                role: "user",
+                content: userMessage
+            });
+
+            showTypingIndicator();
+            sendBtn.disabled = true;
+
+            try {
+                const response = await fetch(API_URL, {
+                    method: "POST",
+                    headers: {
+                        "Authorization": `Bearer ${API_KEY}`,
+                        "HTTP-Referer": window.location.href,
+                        "X-Title": "AI Chatbot",
+                        "Content-Type": "application/json"
+                    },
+                    body: JSON.stringify({
+                        model: MODEL,
+                        messages: conversationHistory
+                    })
+                });
+
+                if (!response.ok) {
+                    throw new Error(`API request failed with status ${response.status}`);
+                }
+
+                const data = await response.json();
+                const aiMessage = data.choices[0].message.content;
+
+                // Add AI response to history
+                conversationHistory.push({
+                    role: "assistant",
+                    content: aiMessage
+                });
+
+                hideTypingIndicator();
+                addMessage(aiMessage);
+            } catch (error) {
+                hideTypingIndicator();
+                console.error("Error fetching AI response:", error);
+                addMessage("Sorry, I encountered an error. Please try again.");
+            } finally {
+                sendBtn.disabled = false;
+                userInput.focus();
+            }
+        }
+
+        function handleUserInput() {
+            const message = userInput.value.trim();
+            if (message) {
+                addMessage(message, true);
+                getAIResponse(message);
+                userInput.value = '';
+            }
+        }
+
+        // Event Listeners
+        sendBtn.addEventListener('click', handleUserInput);
+        userInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') handleUserInput();
+        });
+
+        minimizeBtn.addEventListener('click', () => {
+            isMinimized = !isMinimized;
+            chatBody.classList.toggle('hidden');
+            document.querySelector('.input-container').classList.toggle('hidden');
+            minimizeBtn.textContent = isMinimized ? '+' : '−';
+        });
+
+        closeBtn.addEventListener('click', () => {
+            document.querySelector('.chat-container').style.display = 'none';
+        });
+
+        // Focus input on load
+        userInput.focus();
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+</body>
+
+</html>
